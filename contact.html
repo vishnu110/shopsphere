@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | ShopSphere</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="bg-slate-50 flex flex-col min-h-screen">
+    
+    <div id="header-container"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 bg-white rounded-xl shadow-sm overflow-hidden">
+            <div class="p-8 md:p-12">
+                <h1 class="text-3xl font-bold text-slate-800 mb-4">Get in Touch</h1>
+                <p class="text-slate-600 mb-8">Have a question? Fill out the form below and we'll get back to you within 24 hours.</p>
+                
+                <form class="space-y-6" onsubmit="event.preventDefault(); showToast('Message sent successfully!'); this.reset();">
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-2">Name</label>
+                        <input type="text" required class="w-full border border-slate-200 rounded-md px-4 py-2 focus:outline-none focus:border-indigo-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-2">Email</label>
+                        <input type="email" required class="w-full border border-slate-200 rounded-md px-4 py-2 focus:outline-none focus:border-indigo-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-2">Message</label>
+                        <textarea rows="4" required class="w-full border border-slate-200 rounded-md px-4 py-2 focus:outline-none focus:border-indigo-500"></textarea>
+                    </div>
+                    <button type="submit" class="bg-indigo-600 text-white px-6 py-3 rounded-md font-medium hover:bg-indigo-700 transition">Send Message</button>
+                </form>
+            </div>
+            <div class="bg-indigo-600 p-8 md:p-12 text-white flex flex-col justify-center">
+                <div class="mb-8">
+                    <h3 class="text-xl font-bold mb-2">Our Office</h3>
+                    <p class="text-indigo-100">123 Commerce St.<br>Tech City, TC 90210</p>
+                </div>
+                <div class="mb-8">
+                    <h3 class="text-xl font-bold mb-2">Contact Info</h3>
+                    <p class="text-indigo-100">support@shopsphere.com<br>+1 (555) 123-4567</p>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold mb-2">Opening Hours</h3>
+                    <p class="text-indigo-100">Mon - Fri: 9am - 6pm<br>Sat: 10am - 4pm</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="footer-container"></div>
+    <script src="assets/js/app.js"></script>
+</body>
+</html>

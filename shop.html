@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop All Products | ShopSphere</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="bg-slate-50 flex flex-col min-h-screen">
+
+    <div id="loader" class="loader-overlay"><div class="spinner"></div></div>
+    <div id="header-container"></div>
+
+    <!-- Page Title -->
+    <div class="bg-white shadow-sm py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h1 class="text-3xl font-bold text-slate-800">Shop</h1>
+            <p class="text-slate-500 mt-2">Explore our premium collection</p>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="flex flex-col lg:flex-row gap-8">
+            
+            <!-- Sidebar Filters -->
+            <aside class="w-full lg:w-64 flex-shrink-0">
+                <div class="bg-white p-6 rounded-lg shadow-sm sticky top-24">
+                    <div class="mb-6">
+                        <h3 class="font-bold text-slate-800 mb-3">Search</h3>
+                        <div class="relative">
+                            <input type="text" id="search-input" placeholder="Keyword..." class="w-full pl-8 pr-3 py-2 border border-slate-200 rounded-md text-sm focus:outline-none focus:border-indigo-500">
+                            <i class="fas fa-search absolute left-3 top-2.5 text-slate-400 text-xs"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <h3 class="font-bold text-slate-800 mb-3">Categories</h3>
+                        <ul class="space-y-2 text-sm text-slate-600">
+                            <li><a href="shop.html" class="hover:text-indigo-600 block">All Products</a></li>
+                            <li><a href="shop.html?cat=Furniture" class="hover:text-indigo-600 block">Furniture</a></li>
+                            <li><a href="shop.html?cat=Electronics" class="hover:text-indigo-600 block">Electronics</a></li>
+                            <li><a href="shop.html?cat=Fashion" class="hover:text-indigo-600 block">Fashion</a></li>
+                            <li><a href="shop.html?cat=Decor" class="hover:text-indigo-600 block">Home Decor</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="mb-6">
+                        <h3 class="font-bold text-slate-800 mb-3">Sort By</h3>
+                        <select id="sort-select" class="w-full border border-slate-200 rounded-md p-2 text-sm focus:outline-none focus:border-indigo-500">
+                            <option value="default">Default</option>
+                            <option value="low-high">Price: Low to High</option>
+                            <option value="high-low">Price: High to Low</option>
+                        </select>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Product Grid -->
+            <main class="flex-grow">
+                <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- JS Injected -->
+                </div>
+                
+                <!-- Mock Pagination -->
+                <div class="mt-12 flex justify-center">
+                    <nav class="flex space-x-2">
+                        <a href="#" class="px-4 py-2 border border-slate-200 rounded-md text-slate-600 hover:bg-slate-50">Previous</a>
+                        <a href="#" class="px-4 py-2 bg-indigo-600 text-white rounded-md">1</a>
+                        <a href="#" class="px-4 py-2 border border-slate-200 rounded-md text-slate-600 hover:bg-slate-50">2</a>
+                        <a href="#" class="px-4 py-2 border border-slate-200 rounded-md text-slate-600 hover:bg-slate-50">3</a>
+                        <a href="#" class="px-4 py-2 border border-slate-200 rounded-md text-slate-600 hover:bg-slate-50">Next</a>
+                    </nav>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <div id="footer-container"></div>
+    <script src="assets/js/app.js"></script>
+</body>
+</html>

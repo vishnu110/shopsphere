@@ -1,0 +1,514 @@
+/* =========================================
+   1. GLOBAL RESET & DESIGN SYSTEM
+   ========================================= */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+
+:root {
+    /* --- Color Palette: Dark Premium --- */
+    --bg-body: #030712;      /* Ultra dark, almost black */
+    --bg-surface: #0f172a;   /* Rich dark slate */
+    --bg-elevated: #1e293b;  /* Lighter slate for cards */
+    --bg-glass: rgba(15, 23, 42, 0.75); /* Glassmorphism bg */
+    
+    --primary: #6366f1;      /* Indigo 500 */
+    --primary-glow: rgba(99, 102, 241, 0.4);
+    --accent: #d946ef;       /* Fuchsia 500 for subtle pops */
+    
+    --text-main: #f8fafc;    /* Off-white for readability */
+    --text-muted: #94a3b8;   /* Slate 400 */
+    --text-dark: #0f172a;    /* For badges/inverse text */
+
+    --border-subtle: rgba(255, 255, 255, 0.08);
+    --border-focus: rgba(99, 102, 241, 0.5);
+
+    /* --- Status Colors --- */
+    --success: #10b981;
+    --error: #ef4444;
+    --warning: #f59e0b;
+
+    /* --- Spacing & Radius --- */
+    --radius-sm: 0.375rem;
+    --radius-md: 0.75rem;
+    --radius-lg: 1rem;
+    --radius-pill: 9999px;
+
+    /* --- Shadows --- */
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.5);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.5), 0 2px 4px -1px rgba(0, 0, 0, 0.3);
+    --shadow-glow: 0 0 15px var(--primary-glow);
+}
+
+/* Reset Defaults */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px; /* Base size */
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: var(--bg-body);
+    color: var(--text-main);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+::-webkit-scrollbar-track {
+    background: var(--bg-body);
+}
+::-webkit-scrollbar-thumb {
+    background: #334155;
+    border-radius: 4px;
+    border: 2px solid var(--bg-body);
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #475569;
+}
+
+/* Selection */
+::selection {
+    background: var(--primary);
+    color: #ffffff;
+}
+
+/* =========================================
+   2. TAILWIND DARK MODE OVERRIDES
+   (Adapting existing HTML classes to Dark Theme)
+   ========================================= */
+
+/* Force background overrides for structure */
+.bg-slate-50, .bg-gray-50, .bg-white {
+    background-color: var(--bg-body) !important;
+    color: var(--text-main) !important;
+}
+
+/* Cards & Elevated Surfaces */
+.bg-white, .group.bg-white {
+    background-color: var(--bg-surface) !important;
+    border: 1px solid var(--border-subtle) !important;
+    box-shadow: var(--shadow-sm);
+}
+
+/* Text Color Maps */
+.text-slate-800, .text-gray-900, .text-slate-900 {
+    color: var(--text-main) !important;
+}
+
+.text-slate-500, .text-slate-600, .text-slate-400 {
+    color: var(--text-muted) !important;
+}
+
+/* Border resets */
+.border-slate-100, .border-slate-200, .border-gray-200 {
+    border-color: var(--border-subtle) !important;
+}
+
+/* Input Fields Overrides */
+input, select, textarea {
+    background-color: var(--bg-elevated) !important;
+    border: 1px solid var(--border-subtle) !important;
+    color: var(--text-main) !important;
+    transition: all 0.3s ease;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: var(--primary) !important;
+    box-shadow: 0 0 0 2px var(--primary-glow) !important;
+    outline: none;
+}
+
+/* Primary Button Overrides */
+.bg-indigo-600 {
+    background-color: var(--primary) !important;
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+}
+
+.bg-indigo-600:hover {
+    background-color: #4f46e5 !important; /* Slightly darker indigo */
+    box-shadow: 0 6px 16px rgba(99, 102, 241, 0.5);
+    transform: translateY(-1px);
+}
+
+/* =========================================
+   3. LAYOUT & NAVIGATION
+   ========================================= */
+
+/* Sticky Glass Header */
+#main-nav {
+    background-color: var(--bg-glass) !important;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border-subtle);
+    padding-bottom: 1px; /* Visual fix for border */
+}
+
+/* Navigation Links */
+nav a {
+    color: var(--text-muted) !important;
+    font-weight: 500;
+    transition: color 0.3s ease;
+    position: relative;
+}
+
+nav a:hover, nav a.active {
+    color: var(--primary) !important;
+}
+
+/* Mobile Menu */
+#mobile-menu {
+    background-color: var(--bg-surface) !important;
+    border-top: 1px solid var(--border-subtle);
+}
+
+/* Search Input in Header */
+#global-search {
+    background-color: var(--bg-elevated) !important;
+    border-radius: var(--radius-pill) !important;
+    border: 1px solid var(--border-subtle) !important;
+    color: var(--text-main) !important;
+}
+#global-search:focus {
+    width: 200px !important; /* Expand effect */
+    border-color: var(--primary) !important;
+}
+
+/* Badges (Cart/Wishlist) */
+#header-cart-count, #header-wishlist-count {
+    box-shadow: 0 0 5px rgba(0,0,0,0.5);
+    font-size: 0.7rem;
+    font-weight: 700;
+}
+
+/* =========================================
+   4. HOME & HERO SECTIONS
+   ========================================= */
+
+/* Hero Gradient Overlay */
+section.relative.bg-slate-900::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, var(--bg-body), transparent 80%);
+    pointer-events: none;
+}
+
+/* Hero Typography */
+h1 {
+    color: #ffffff !important;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+    letter-spacing: -0.02em;
+}
+
+/* Featured Categories Cards */
+.group.relative.h-64 {
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: 1px solid var(--border-subtle);
+}
+
+.group.relative.h-64 h3 {
+    text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+}
+
+/* Benefits Strip */
+section.bg-white.border-b {
+    background-color: var(--bg-surface) !important;
+    border-bottom: 1px solid var(--border-subtle) !important;
+}
+
+/* =========================================
+   5. COMPONENT: PRODUCT CARDS
+   ========================================= */
+
+.group {
+    border-radius: var(--radius-lg) !important;
+    background-color: var(--bg-elevated) !important;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.group:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 0 10px rgba(99, 102, 241, 0.2);
+    border-color: var(--primary);
+}
+
+/* Product Images */
+.group img {
+    background-color: var(--bg-surface); /* Placeholder bg */
+    opacity: 0.9;
+    transition: opacity 0.3s, transform 0.5s ease;
+}
+
+.group:hover img {
+    opacity: 1;
+    transform: scale(1.05);
+}
+
+/* Product Price & Title */
+.group h3 a {
+    color: var(--text-main) !important;
+    text-decoration: none;
+}
+.group h3 a:hover {
+    color: var(--primary) !important;
+}
+
+/* Star Ratings */
+.fa-star, .fa-star-half-alt {
+    color: #fbbf24 !important; /* Amber 400 */
+}
+.far.fa-star {
+    color: #4b5563 !important; /* Gray 600 */
+}
+
+/* Tags (New/Hot) */
+span.absolute.bg-blue-600 {
+    background-color: var(--accent) !important; /* Swap blue for accent */
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+/* =========================================
+   6. SHOP & FILTER SIDEBAR
+   ========================================= */
+
+/* Sidebar Container */
+aside div.bg-white {
+    background-color: var(--bg-elevated) !important;
+    border: 1px solid var(--border-subtle);
+}
+
+/* Filter Links */
+aside ul li a {
+    padding: 4px 0;
+    display: block;
+    border-bottom: 1px solid transparent;
+}
+aside ul li a:hover {
+    color: var(--primary) !important;
+    padding-left: 4px; /* Slide effect */
+}
+
+/* Sort Select */
+#sort-select {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%239ca3af' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+}
+
+/* =========================================
+   7. PRODUCT DETAILS PAGE
+   ========================================= */
+
+/* Thumbnails */
+.thumb-img {
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-subtle);
+    transition: all 0.2s;
+}
+.thumb-img:hover {
+    border-color: var(--primary);
+}
+
+/* Variant Buttons */
+.variant-btn {
+    background-color: var(--bg-elevated) !important;
+    color: var(--text-main) !important;
+    border: 1px solid var(--border-subtle) !important;
+}
+
+.variant-btn:hover {
+    border-color: var(--primary) !important;
+    color: var(--primary) !important;
+}
+
+/* Selected Variant (Targeting Tailwind class structure) */
+.variant-btn.bg-indigo-50 {
+    background-color: var(--primary) !important;
+    color: white !important;
+    border-color: var(--primary) !important;
+}
+
+/* Quantity Input */
+#qty-input {
+    background-color: var(--bg-body) !important;
+    color: var(--text-main);
+    font-weight: 600;
+}
+
+/* =========================================
+   8. CART & CHECKOUT TABLES
+   ========================================= */
+
+/* Table Styles */
+table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+thead tr {
+    background-color: var(--bg-elevated) !important;
+}
+
+thead th {
+    color: var(--text-muted) !important;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+tbody tr {
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+tbody td {
+    color: var(--text-main) !important;
+}
+
+/* Order Summary Card */
+.bg-white.sticky {
+    background-color: var(--bg-elevated) !important;
+    border: 1px solid var(--border-subtle);
+}
+
+/* =========================================
+   9. FOOTER
+   ========================================= */
+
+footer {
+    background-color: #020617 !important; /* Ultra dark footer */
+    border-top: 1px solid var(--border-subtle);
+}
+
+footer h3 {
+    color: var(--text-main) !important;
+    font-size: 1.1rem;
+    letter-spacing: -0.01em;
+}
+
+footer a:hover {
+    color: var(--primary) !important;
+}
+
+/* =========================================
+   10. UTILITIES & ANIMATIONS
+   ========================================= */
+
+/* Glass Toast */
+.toast-container {
+    position: fixed;
+    bottom: 30px;
+    right: 20px;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.toast {
+    background: rgba(30, 41, 59, 0.9);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    padding: 16px 24px;
+    border: 1px solid var(--border-subtle);
+    border-left: 4px solid var(--primary);
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 300px;
+    color: var(--text-main);
+    transform: translateX(120%);
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.toast.show {
+    transform: translateX(0);
+}
+
+.toast.success { border-left-color: var(--success); }
+.toast.error { border-left-color: var(--error); }
+
+/* Premium Loader */
+.loader-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: var(--bg-body);
+    z-index: 10000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.5s ease;
+}
+
+.spinner {
+    width: 50px;
+    height: 50px;
+    border: 3px solid rgba(255,255,255,0.1);
+    border-top: 3px solid var(--primary);
+    border-radius: 50%;
+    animation: spin 1s cubic-bezier(0.55, 0.055, 0.675, 0.19) infinite;
+    box-shadow: var(--shadow-glow);
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.fade-in {
+    animation: fadeInUp 0.6s ease-out forwards;
+    opacity: 0;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================
+   11. RESPONSIVE UTILITIES (Mobile First Enhancements)
+   ========================================= */
+
+@media (max-width: 640px) {
+    /* Adjust grid gaps for small screens */
+    .grid {
+        gap: 1rem !important;
+    }
+    
+    /* Cart items stacked on mobile */
+    .cart-table-mobile thead {
+        display: none;
+    }
+    
+    /* Improve padding on mobile containers */
+    .max-w-7xl {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+    h1 {
+        font-size: 2rem !important;
+    }
+}
+
+/* Fix horizontal scroll issues */
+img {
+    max-width: 100%;
+    height: auto;
+}
